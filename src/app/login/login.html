@@ -1,0 +1,18 @@
+<div class="page">
+  <h2>Login</h2>
+
+  <div class="carte-login">
+    <div class="champ">
+      <label>Email</label>
+      <input type="email" [(ngModel)]="email" placeholder="Votre email" />
+    </div>
+
+    <app-login-form [email]="email()" [(nom)]="nom" />
+  </div>
+
+  <div class="resultat">
+    <h3>Affichage (parent)</h3>
+    <p><strong>Email :</strong> {{ email() }}</p>
+    <p><strong>Nom :</strong> {{ nom() }}</p>
+  </div>
+</div>

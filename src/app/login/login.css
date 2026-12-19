@@ -1,0 +1,52 @@
+.page {
+  max-width: 480px;
+}
+
+h2 {
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #6c3aa6;
+}
+
+.carte-login,
+.resultat {
+  background: #fff;
+  border: 1px solid #e5e0ee;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+label {
+  font-weight: 600;
+  color: #333;
+}
+
+input {
+  padding: 10px 12px;
+  border: 1px solid #b68be6;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+input:focus {
+  outline: none;
+  border-color: #6c3aa6;
+  box-shadow: 0 0 0 3px rgba(108, 58, 166, 0.2);
+}
+
+.resultat h3 {
+  margin: 0 0 12px;
+  color: #6c3aa6;
+}
+
+.resultat p {
+  margin: 6px 0;
+}
