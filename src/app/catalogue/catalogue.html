@@ -1,3 +1,5 @@
 <h2>Catalogue</h2>
 
-<app-produits></app-produits>
+<input [(ngModel)]="query" placeholder="Rechercher un produit..." class="search" />
+
+<app-produits [query]="query()" />

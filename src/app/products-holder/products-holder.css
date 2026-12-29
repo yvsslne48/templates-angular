@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+}
+
+.liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+h3 {
+  margin-top: 0;
+}

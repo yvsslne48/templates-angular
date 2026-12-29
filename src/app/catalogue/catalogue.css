@@ -8,3 +8,12 @@ h2 {
   border-bottom: 2px solid #6c3aa8;
   padding-bottom: 8px;
 }
+
+.search {
+  width: 100%;
+  max-width: 400px;
+  padding: 8px 12px;
+  margin: 12px 0;
+  border: 1px solid #b68be6;
+  border-radius: 6px;
+}

@@ -4,6 +4,8 @@ Projet Angular 21 (composants standalone, signals, services, routing) réalisé 
 
 - **`/`** : le projet actuel, une boutique avec un catalogue et un panier.
 - **`/anciens-tps`** : les TPs des premières séances, regroupés sur une seule page.
+- **`/login`** : le TP formulaire (communication parent / enfant).
+- **`/products`** : le TP `ng-content` (projection de contenu).
 
 ## Lancer le projet
 
@@ -34,7 +36,7 @@ Chaque partie de la page est un composant séparé :
 | Partie | Composant | Rôle |
 |---|---|---|
 | header + panier | `layout/header-panier` | Nom de la boutique, résumé du panier (nombre d'articles + total), bouton « Vider le panier » |
-| aside | `layout/aside` | Liens de navigation (Catalogue, Anciens TPs) et nombre de chaque produit dans le panier |
+| aside | `layout/aside` | Liens de navigation (Catalogue, Anciens TPs, Login, Products) et nombre de chaque produit dans le panier |
 | catalogue | `catalogue` | Titre « Catalogue », contient le composant `Produits` |
 | produits | `produits` | Liste des produits en cartes, bouton « Ajouter au panier » |
 | footer | `layout/footer` | Pied de page |
@@ -59,6 +61,10 @@ src/app/
 ├── services/
 │   ├── panier.ts            Service PanierService (logique du panier)
 │   └── produit.model.ts     Interface Produit
+├── login/                   TP formulaire : composant parent
+├── login-form/              TP formulaire : composant enfant
+├── products-holder/         TP ng-content : composant parent
+├── product/                 TP ng-content : composant enfant
 ├── courses/                 TP signals
 ├── task/                    TP @if / @for (liste de tâches)
 ├── task-list/               Variante personnelle de la liste de tâches (non affichée)
@@ -73,6 +79,8 @@ src/app/
 |---|---|---|
 | `''` | `Boutique` | Page principale |
 | `'anciens-tps'` | `AnciensTps` | Tous les anciens TPs |
+| `'login'` | `Login` | TP formulaire |
+| `'products'` | `ProductsHolder` | TP `ng-content` |
 | `'**'` | redirection vers `''` | Une adresse inconnue renvoie vers la boutique |
 
 ---
@@ -121,6 +129,36 @@ src/app/
   - `currency: 'MAD'` affiche le total en dirhams (ex. `MAD557.00`).
   - `keyvalue` permet de parcourir l'objet retourné par `compterProduits()` avec `@for`.
 - **Architecture** : la page est découpée en composants (header + panier, aside, catalogue → produits, footer), et les anciens TPs sont déplacés sur une route séparée.
+
+### Séance 4 : formulaire et communication parent / enfant (`login`, `login-form`)
+
+- **`[(ngModel)]`** (module `FormsModule`) : lie un champ de formulaire à un signal dans les deux sens.
+- **`input()`** : le parent envoie une valeur à l'enfant, avec `[email]="email()"`.
+- **`model()`** : liaison dans les deux sens entre parent et enfant, avec `[(nom)]="nom"`.
+- **Recherche dans le catalogue** : `Catalogue` envoie le texte saisi à `Produits` avec `[query]="query()"`, et un `computed` filtre la liste.
+
+### Séance 5 : projection de contenu avec `ng-content` (`products-holder`, `product`)
+
+Le parent `ProductsHolder` contient la liste des produits (désignation, prix, quantité). Il écrit du HTML entre les balises `<app-product>`, et l'enfant `Product` décide où l'afficher.
+
+- **Parent** (`products-holder.html`) :
+  ```html
+  @for (p of products; track p.id) {
+    <app-product>
+      <h3 p-designation>{{ p.designation }}</h3>
+      <p>Prix : {{ p.prix }} DH</p>
+      <p>Quantité : {{ p.qte }}</p>
+    </app-product>
+  }
+  ```
+- **Enfant** (`product.html`) :
+  ```html
+  <ng-content select="[p-designation]"></ng-content>
+  <ng-content></ng-content>
+  ```
+- **`<ng-content select="[p-designation]">`** : affiche seulement l'élément qui porte l'attribut `p-designation` (le nom du produit).
+- **`<ng-content>`** sans `select` : affiche tout le reste (prix et quantité).
+- **Crochets** : `[p-designation]` cible un attribut, alors que `p-designation` sans crochets cible une balise `<p-designation>`.
 
 ---
 

@@ -1,0 +1,13 @@
+<a routerLink="/">← Retour à la boutique</a>
+
+<h2>Products</h2>
+
+<div class="liste">
+  @for (p of products; track p.id) {
+    <app-product>
+      <h3 p-designation>{{ p.designation }}</h3>
+      <p>Prix : {{ p.prix }} DH</p>
+      <p>Quantité : {{ p.qte }}</p>
+    </app-product>
+  }
+</div>
