@@ -37,8 +37,8 @@ Chaque partie de la page est un composant séparé :
 |---|---|---|
 | header + panier | `layout/header-panier` | Nom de la boutique, résumé du panier (nombre d'articles + total), bouton « Vider le panier » |
 | aside | `layout/aside` | Liens de navigation (Catalogue, Anciens TPs, Login, Products) et nombre de chaque produit dans le panier |
-| catalogue | `catalogue` | Titre « Catalogue », contient le composant `Produits` |
-| produits | `produits` | Liste des produits en cartes, bouton « Ajouter au panier » |
+| catalogue | `catalogue` | Injecte `PanierService`, formulaire d'ajout / modification, recherche, contient le composant `Produits` |
+| produits | `produits` | Cartes des produits, boutons « Ajouter au panier », « Modifier » et « Supprimer » |
 | footer | `layout/footer` | Pied de page |
 
 La page `pages/boutique` assemble ces composants avec une grille CSS (`grid-template-areas`). Sur un petit écran, les parties s'empilent.
@@ -59,7 +59,7 @@ src/app/
 ├── catalogue/               Section catalogue
 ├── produits/                Cartes des produits
 ├── services/
-│   ├── panier.ts            Service PanierService (logique du panier)
+│   ├── panier.ts            Service PanierService (CRUD des produits + panier)
 │   └── produit.model.ts     Interface Produit
 ├── login/                   TP formulaire : composant parent
 ├── login-form/              TP formulaire : composant enfant
@@ -159,6 +159,34 @@ Le parent `ProductsHolder` contient la liste des produits (désignation, prix, q
 - **`<ng-content select="[p-designation]">`** : affiche seulement l'élément qui porte l'attribut `p-designation` (le nom du produit).
 - **`<ng-content>`** sans `select` : affiche tout le reste (prix et quantité).
 - **Crochets** : `[p-designation]` cible un attribut, alors que `p-designation` sans crochets cible une balise `<p-designation>`.
+
+### Séance 6 : CRUD dans un service, `input()` et `output()` (`services/panier`, `catalogue`, `produits`)
+
+- **CRUD des produits** dans `PanierService`, sur le signal `catalogue` :
+
+  | Opération | Méthode |
+  |---|---|
+  | Create | `creerProduit(nom, prix)` |
+  | Read | `catalogue()` (toute la liste), `lireProduit(id)` (un produit) |
+  | Update | `modifierProduit(produit)` |
+  | Delete | `supprimerProduit(id)` |
+
+  Modifier ou supprimer un produit met aussi le panier à jour. Les données sont en mémoire : elles reviennent à l'état initial quand la page est rechargée.
+- **`Catalogue` (parent)** injecte le service avec `inject(PanierService)` et appelle ses méthodes.
+- **`Produits` (enfant)** n'utilise pas le service. Il communique seulement avec son parent :
+  - **`input()`** : le parent envoie des données à l'enfant.
+  - **`output()`** : l'enfant envoie un événement au parent avec `.emit()`.
+  ```ts
+  produits = input<Produit[]>([]);
+  supprimer = output<number>();
+  ```
+  ```html
+  <!-- enfant -->
+  <button (click)="supprimer.emit(produit.id)">Supprimer</button>
+
+  <!-- parent -->
+  <app-produits [produits]="panierService.catalogue()" (supprimer)="supprimer($event)" />
+  ```
 
 ---
 

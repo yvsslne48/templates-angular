@@ -2,7 +2,11 @@
   <div class="carte">
     <h3>{{ produit.nom }}</h3>
     <p class="prix">{{ produit.prix }} DH</p>
-    <button (click)="panierService.ajouter(produit)">Ajouter au panier</button>
+    <button (click)="ajouter.emit(produit)">Ajouter au panier</button>
+    <div class="actions">
+      <button class="secondaire" (click)="modifier.emit(produit)">Modifier</button>
+      <button class="secondaire" (click)="supprimer.emit(produit.id)">Supprimer</button>
+    </div>
   </div>
 } @empty {
   <p>Aucun produit trouvé.</p>

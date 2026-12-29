@@ -17,3 +17,17 @@ h2 {
   border: 1px solid #b68be6;
   border-radius: 6px;
 }
+
+
+.formulaire {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.formulaire input,
+.formulaire button {
+  padding: 8px 12px;
+  border: 1px solid #b68be6;
+  border-radius: 6px;
+}

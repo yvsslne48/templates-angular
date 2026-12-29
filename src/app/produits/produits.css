@@ -35,3 +35,19 @@ button {
 button:hover {
   background: #9b59d0;
 }
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.secondaire {
+  background: white;
+  color: #6c3aa8;
+  border: 1px solid #b98ae6;
+}
+
+.secondaire:hover {
+  background: #f3ecfb;
+}

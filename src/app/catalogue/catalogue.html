@@ -1,5 +1,22 @@
 <h2>Catalogue</h2>
 
+<form class="formulaire" (ngSubmit)="enregistrer()">
+  <input name="nom" [(ngModel)]="nom" placeholder="Nom du produit" />
+  <input name="prix" type="number" min="1" [(ngModel)]="prix" placeholder="Prix (DH)" />
+  <button type="submit" [disabled]="!nom().trim() || (prix() ?? 0) <= 0">
+    {{ idModifie() === null ? 'Ajouter le produit' : 'Enregistrer' }}
+  </button>
+  @if (idModifie() !== null) {
+    <button type="button" (click)="annuler()">Annuler</button>
+  }
+</form>
+
 <input [(ngModel)]="query" placeholder="Rechercher un produit..." class="search" />
 
-<app-produits [query]="query()" />
+<app-produits
+  [query]="query()"
+  [produits]="panierService.catalogue()"
+  (ajouter)="panierService.ajouter($event)"
+  (modifier)="modifier($event)"
+  (supprimer)="supprimer($event)"
+/>

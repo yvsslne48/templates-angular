@@ -1,5 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
-import { PanierService } from '../services/panier';
+import { Component, computed, input, output } from '@angular/core';
 import { Produit } from '../services/produit.model';
 
 @Component({
@@ -9,19 +8,17 @@ import { Produit } from '../services/produit.model';
   styleUrl: './produits.css',
 })
 export class Produits {
-  panierService = inject(PanierService);
+  // valeurs reçues de Catalogue
+  query = input('');
+  produits = input<Produit[]>([]);
 
-  query = input('');   // valeur reçue de Catalogue
-
-  produits: Produit[] = [
-    { id: 1, nom: 'Casque audio', prix: 249 },
-    { id: 2, nom: 'Souris sans fil', prix: 89 },
-    { id: 3, nom: 'Clavier mécanique', prix: 259 },
-    { id: 4, nom: 'Tapis de souris', prix: 59 },
-  ];
+  // événements envoyés à Catalogue
+  ajouter = output<Produit>();
+  modifier = output<Produit>();
+  supprimer = output<number>();
 
   produitsFiltres = computed(() => {
     const q = this.query().trim().toLowerCase();
-    return this.produits.filter(p => p.nom.toLowerCase().includes(q));
+    return this.produits().filter(p => p.nom.toLowerCase().includes(q));
   });
 }
