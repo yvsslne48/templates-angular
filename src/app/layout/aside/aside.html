@@ -1,9 +1,9 @@
 <nav>
-  <a routerLink="/">Catalogue</a>
-  <a routerLink="/anciens-tps">Anciens TPs</a>
-  <a routerLink="/login">Login</a>
-  <a routerLink="/products">Products (ng-content)</a>
-  <a routerLink="/api-produits">Produits API (HttpClient)</a>
+  <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Catalogue</a>
+  <a routerLink="/anciens-tps" routerLinkActive="actif">Anciens TPs</a>
+  <a routerLink="/login" routerLinkActive="actif">Login</a>
+  <a routerLink="/products" routerLinkActive="actif">Products (ng-content)</a>
+  <a routerLink="/api-produits" routerLinkActive="actif">Produits API (HttpClient)</a>
 </nav>
 
 <h3>Nombre par produit</h3>

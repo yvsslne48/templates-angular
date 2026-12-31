@@ -1,26 +1,37 @@
-<a routerLink="/">← Retour à la boutique</a>
+<div class="page">
+  <h2 class="page-titre">Produits de l'API (HttpClient)</h2>
 
-<h2>Produits de l'API (HttpClient)</h2>
+  @if (chargement()) {
+    <p class="page-intro" role="status">Chargement...</p>
+    <div class="liste" aria-hidden="true">
+      @for (n of [1, 2, 3, 4, 5, 6, 7, 8]; track n) {
+        <div class="carte attente"></div>
+      }
+    </div>
+  } @else if (erreur()) {
+    <div class="bloc erreur" role="alert">
+      <p>{{ erreur() }}</p>
+      <button class="btn" (click)="charger()">Réessayer</button>
+    </div>
+  } @else {
+    <p class="page-intro">{{ produits().length }} produits affichés sur {{ total() }}</p>
 
-@if (chargement()) {
-  <p>Chargement...</p>
-} @else if (erreur()) {
-  <p class="erreur">{{ erreur() }}</p>
-  <button (click)="charger()">Réessayer</button>
-} @else {
-  <p>{{ produits().length }} produits affichés sur {{ total() }}</p>
-
-  <div class="liste">
-    @for (produit of produits(); track produit.id) {
-      <div class="carte">
-        <img [src]="produit.thumbnail" [alt]="produit.title" />
-        <h3>{{ produit.title }}</h3>
-        <p class="categorie">{{ produit.category }}</p>
-        <p class="prix">{{ produit.price | currency: 'USD' }}</p>
-        <p>Note : {{ produit.rating }} / 5</p>
-      </div>
-    } @empty {
-      <p>Aucun produit reçu.</p>
-    }
-  </div>
-}
+    <div class="liste">
+      @for (produit of produits(); track produit.id) {
+        <div class="carte">
+          <img [src]="produit.thumbnail" [alt]="produit.title" />
+          <div class="infos">
+            <span class="badge">{{ produit.category }}</span>
+            <h3>{{ produit.title }}</h3>
+            <p class="bas">
+              <span class="prix">{{ produit.price | currency: 'USD' }}</span>
+              <span class="note">Note : {{ produit.rating }} / 5</span>
+            </p>
+          </div>
+        </div>
+      } @empty {
+        <p>Aucun produit reçu.</p>
+      }
+    </div>
+  }
+</div>

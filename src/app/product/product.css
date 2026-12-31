@@ -1,15 +1,16 @@
 :host {
   display: block;
-  flex: 1 1 180px;
 }
 
 .carte {
-  padding: 12px;
-  border: 1px solid #e3d6f3;
-  border-radius: 8px;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
   background: white;
 }
 
 .details {
-  color: #6c3aa8;
+  margin-top: 16px;
 }

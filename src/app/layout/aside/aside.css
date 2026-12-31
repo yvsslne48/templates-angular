@@ -8,13 +8,24 @@
 nav {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
 }
 
 a {
   color: #6c3aa8;
   font-weight: bold;
   text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+
+a:hover {
+  background: #e6d8f7;
+}
+
+a.actif {
+  background: #6c3aa8;
+  color: white;
 }
 
 h3 {
@@ -29,4 +40,20 @@ ul {
 .vide {
   color: #888;
   font-style: italic;
+}
+
+@media (max-width: 600px) {
+  nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  h3 {
+    margin: 16px 0 8px;
+  }
+
+  h3:has(+ .vide),
+  .vide {
+    display: none;
+  }
 }

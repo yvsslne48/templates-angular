@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { Product } from '../product/product';
 
 interface ProductItem {
@@ -11,7 +10,7 @@ interface ProductItem {
 
 @Component({
   selector: 'app-products-holder',
-  imports: [Product, RouterLink],
+  imports: [Product],
   templateUrl: './products-holder.html',
   styleUrl: './products-holder.css',
 })

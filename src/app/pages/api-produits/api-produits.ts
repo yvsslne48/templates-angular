@@ -1,12 +1,11 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { ProduitsApiService } from '../../services/produits-api';
 import { ProduitApi } from '../../services/produit-api.model';
 
 @Component({
   selector: 'app-api-produits',
-  imports: [CurrencyPipe, RouterLink],
+  imports: [CurrencyPipe],
   templateUrl: './api-produits.html',
   styleUrl: './api-produits.css',
 })

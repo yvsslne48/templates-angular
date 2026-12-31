@@ -1,15 +1,21 @@
-:host {
-  display: block;
-  padding: 24px;
-  font-family: Arial, sans-serif;
-}
-
 .liste {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 20px;
 }
 
 h3 {
-  margin-top: 0;
+  margin: 0;
+  font-size: 17px;
+}
+
+.prix {
+  margin: 0 0 12px;
+  color: var(--violet);
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.badge {
+  margin: 0;
 }

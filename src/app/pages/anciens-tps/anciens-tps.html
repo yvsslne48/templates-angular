@@ -1,8 +1,27 @@
-<a routerLink="/">← Retour à la boutique</a>
+<div class="page">
+  <h2 class="page-titre">Anciens TPs</h2>
+  <p class="page-intro">Les exercices des premières séances, regroupés ici.</p>
 
-<app-home></app-home>
-<app-about></app-about>
-<app-header></app-header>
-<app-task></app-task>
+  <div class="tps">
+    <section class="bloc">
+      <span class="badge">Séance 1 · Interpolation</span>
+      <app-home></app-home>
+      <app-about></app-about>
+    </section>
 
-<app-courses></app-courses>
+    <section class="bloc">
+      <span class="badge">Séance 1 · Event et property binding</span>
+      <app-header></app-header>
+    </section>
+
+    <section class="bloc">
+      <span class="badge">Séance 1 · &#64;if et &#64;for</span>
+      <app-task></app-task>
+    </section>
+
+    <section class="bloc">
+      <span class="badge">Séance 2 · Signals</span>
+      <app-courses></app-courses>
+    </section>
+  </div>
+</div>

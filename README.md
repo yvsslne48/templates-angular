@@ -42,16 +42,16 @@ Chaque partie de la page est un composant séparé :
 | produits | `produits` | Cartes des produits, boutons « Ajouter au panier », « Modifier » et « Supprimer » |
 | footer | `layout/footer` | Pied de page |
 
-La page `pages/boutique` assemble ces composants avec une grille CSS (`grid-template-areas`). Sur un petit écran, les parties s'empilent.
+Le composant racine `App` place le header, l'aside et le footer avec une grille CSS (`grid-template-areas`). Ils sont communs à toutes les pages : seul le contenu du `<router-outlet />` change. Les couleurs et les styles partagés (`.page`, `.bloc`, `.btn`, `.badge`) sont dans `src/styles.css`. Sur un petit écran, les parties s'empilent.
 
 ## Structure des fichiers
 
 ```
 src/app/
-├── app.ts / app.html        Composant racine, contient seulement <router-outlet />
+├── app.ts / app.html        Composant racine : header, aside, footer et <router-outlet />
 ├── app.routes.ts            Routes de l'application
 ├── pages/
-│   ├── boutique/            Page « / » : assemble header, aside, catalogue, footer
+│   ├── boutique/            Page « / » : affiche le catalogue
 │   ├── anciens-tps/         Page « /anciens-tps » : regroupe les anciens TPs
 │   └── api-produits/        Page « /api-produits » : TP HttpClient
 ├── layout/
@@ -151,8 +151,8 @@ Le parent `ProductsHolder` contient la liste des produits (désignation, prix, q
   @for (p of products; track p.id) {
     <app-product>
       <h3 p-designation>{{ p.designation }}</h3>
-      <p>Prix : {{ p.prix }} DH</p>
-      <p>Quantité : {{ p.qte }}</p>
+      <p class="prix">{{ p.prix }} DH</p>
+      <p class="badge">Quantité : {{ p.qte }}</p>
     </app-product>
   }
   ```

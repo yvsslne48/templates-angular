@@ -1,3 +1,5 @@
 <h2>{{ title }}</h2>
-<button (click)="rename()">Renomer</button>
-<button [disabled]="!canDelete" (click)="delete()">Supprimer</button>
+<div class="actions">
+  <button class="btn" (click)="rename()">Renommer</button>
+  <button class="btn btn-clair" [disabled]="!canDelete" (click)="delete()">Supprimer</button>
+</div>

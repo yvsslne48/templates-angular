@@ -1,13 +1,24 @@
-<h2>Liste : </h2>
-<h3>ajout :</h3> <input [value]="new()" (input)="new.set($any($event.target).value)" (keyup.enter)="addArticle()" />
+<h2>Liste :</h2>
 
-<p> articles restants : {{ availableArticles().length }} </p>
+<label for="nouvel-article">Ajout :</label>
+<input
+  id="nouvel-article"
+  class="saisie"
+  placeholder="Nom de l'article, puis Entrée"
+  [value]="new()"
+  (input)="new.set($any($event.target).value)"
+  (keyup.enter)="addArticle()"
+/>
+
+<p class="compteurs">
+  <span>articles restants : <strong>{{ availableArticles().length }}</strong></span>
+  <span><strong>{{ articles().length }}</strong> articles au total</span>
+</p>
 @if (emptyStock()) {
-  <p> plus d'articles disponibles </p>
+  <p>plus d'articles disponibles</p>
 }
-{{ articles().length }} articles au total
 <ul>
   @for (article of articles(); track article.id) {
-    <li> {{ article.title }} </li>
+    <li>{{ article.title }}</li>
   }
 </ul>

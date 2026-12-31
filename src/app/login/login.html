@@ -1,18 +1,25 @@
 <div class="page">
-  <h2>Login</h2>
+  <h2 class="page-titre">Login</h2>
+  <p class="page-intro">Ce que tu tapes dans le formulaire s'affiche en direct dans « Affichage (parent) ».</p>
 
-  <div class="carte-login">
-    <div class="champ">
-      <label>Email</label>
-      <input type="email" [(ngModel)]="email" placeholder="Votre email" />
+  <div class="colonnes">
+    <div class="bloc">
+      <div class="champ">
+        <label for="email">Email</label>
+        <input id="email" class="saisie" type="email" [(ngModel)]="email" placeholder="Votre email" />
+      </div>
+
+      <app-login-form [email]="email()" [(nom)]="nom" />
     </div>
 
-    <app-login-form [email]="email()" [(nom)]="nom" />
-  </div>
-
-  <div class="resultat">
-    <h3>Affichage (parent)</h3>
-    <p><strong>Email :</strong> {{ email() }}</p>
-    <p><strong>Nom :</strong> {{ nom() }}</p>
+    <div class="bloc resultat">
+      <h3>Affichage (parent)</h3>
+      <dl>
+        <dt>Email</dt>
+        <dd>{{ email() || 'Pas encore rempli' }}</dd>
+        <dt>Nom</dt>
+        <dd>{{ nom() || 'Pas encore rempli' }}</dd>
+      </dl>
+    </div>
   </div>
 </div>

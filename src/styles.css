@@ -1,5 +1,92 @@
+:root {
+  --violet: #6c3aa8;
+  --violet-fonce: #532a85;
+  --violet-clair: #f3ecfb;
+  --bordure: #e3d6f3;
+  --texte: #222;
+  --texte-doux: #615a6b;
+}
+
 body {
   margin: 0;
   background: #fafafa;
-  color: #222;
+  color: var(--texte);
+  font-family: Arial, sans-serif;
+}
+
+/* Styles partagés par les pages */
+.page {
+  max-width: 1100px;
+  padding: 24px;
+}
+
+.page-titre {
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--violet);
+}
+
+.page-intro {
+  margin: 12px 0 24px;
+  color: var(--texte-doux);
+  line-height: 1.5;
+}
+
+.bloc {
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--violet-clair);
+  color: var(--violet-fonce);
+  font-size: 13px;
+}
+
+.btn {
+  padding: 9px 14px;
+  border: 1px solid var(--violet);
+  border-radius: 6px;
+  background: var(--violet);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--violet-fonce);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-clair {
+  background: white;
+  color: var(--violet);
+}
+
+.btn-clair:hover:not(:disabled) {
+  background: var(--violet-clair);
+}
+
+.saisie {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #b68be6;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.saisie:focus {
+  outline: none;
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(108, 58, 168, 0.2);
 }
