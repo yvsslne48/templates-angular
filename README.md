@@ -6,6 +6,7 @@ Projet Angular 21 (composants standalone, signals, services, routing) réalisé 
 - **`/anciens-tps`** : les TPs des premières séances, regroupés sur une seule page.
 - **`/login`** : le TP formulaire (communication parent / enfant).
 - **`/products`** : le TP `ng-content` (projection de contenu).
+- **`/api-produits`** : le TP `HttpClient` (produits reçus d'une API).
 
 ## Lancer le projet
 
@@ -36,7 +37,7 @@ Chaque partie de la page est un composant séparé :
 | Partie | Composant | Rôle |
 |---|---|---|
 | header + panier | `layout/header-panier` | Nom de la boutique, résumé du panier (nombre d'articles + total), bouton « Vider le panier » |
-| aside | `layout/aside` | Liens de navigation (Catalogue, Anciens TPs, Login, Products) et nombre de chaque produit dans le panier |
+| aside | `layout/aside` | Liens de navigation (Catalogue, Anciens TPs, Login, Products, Produits API) et nombre de chaque produit dans le panier |
 | catalogue | `catalogue` | Injecte `PanierService`, formulaire d'ajout / modification, recherche, contient le composant `Produits` |
 | produits | `produits` | Cartes des produits, boutons « Ajouter au panier », « Modifier » et « Supprimer » |
 | footer | `layout/footer` | Pied de page |
@@ -51,7 +52,8 @@ src/app/
 ├── app.routes.ts            Routes de l'application
 ├── pages/
 │   ├── boutique/            Page « / » : assemble header, aside, catalogue, footer
-│   └── anciens-tps/         Page « /anciens-tps » : regroupe les anciens TPs
+│   ├── anciens-tps/         Page « /anciens-tps » : regroupe les anciens TPs
+│   └── api-produits/        Page « /api-produits » : TP HttpClient
 ├── layout/
 │   ├── header-panier/       Haut de page + résumé du panier
 │   ├── aside/               Colonne de gauche
@@ -60,7 +62,9 @@ src/app/
 ├── produits/                Cartes des produits
 ├── services/
 │   ├── panier.ts            Service PanierService (CRUD des produits + panier)
-│   └── produit.model.ts     Interface Produit
+│   ├── produit.model.ts     Interface Produit
+│   ├── produits-api.ts      Service ProduitsApiService (appel de l'API)
+│   └── produit-api.model.ts Interfaces des données reçues de l'API
 ├── login/                   TP formulaire : composant parent
 ├── login-form/              TP formulaire : composant enfant
 ├── products-holder/         TP ng-content : composant parent
@@ -81,6 +85,7 @@ src/app/
 | `'anciens-tps'` | `AnciensTps` | Tous les anciens TPs |
 | `'login'` | `Login` | TP formulaire |
 | `'products'` | `ProductsHolder` | TP `ng-content` |
+| `'api-produits'` | `ApiProduits` | TP `HttpClient` |
 | `'**'` | redirection vers `''` | Une adresse inconnue renvoie vers la boutique |
 
 ---
@@ -187,6 +192,24 @@ Le parent `ProductsHolder` contient la liste des produits (désignation, prix, q
   <!-- parent -->
   <app-produits [produits]="panierService.catalogue()" (supprimer)="supprimer($event)" />
   ```
+
+### Séance 7 : consommer une API avec `HttpClient` (`services/produits-api`, `pages/api-produits`)
+
+API choisie : [DummyJSON](https://dummyjson.com/docs/products), une API publique et gratuite de produits de démonstration, sans clé.
+
+- **Configuration** : `HttpClient` est un service intégré à Angular. On l'active dans `app.config.ts` avec `provideHttpClient()`.
+- **Service `ProduitsApiService`** : il injecte `HttpClient` et envoie la requête `GET`.
+  ```ts
+  private http = inject(HttpClient);
+
+  getProduits(limit = 12): Observable<ReponseApi> {
+    return this.http.get<ReponseApi>(this.url, { params: { limit } });
+  }
+  ```
+- **`Observable` et `subscribe()`** : la requête part seulement quand le composant appelle `subscribe()`. `next` reçoit les données, `error` traite l'échec.
+- **Composant `ApiProduits`** : il appelle le service dans `ngOnInit()`, range la réponse dans des signals et affiche l'image, le nom, la catégorie, le prix et la note de chaque produit.
+- **Trois états affichés** : chargement, erreur (avec un bouton « Réessayer ») et liste des produits.
+- **Tests** : `HttpTestingController` simule les réponses, donc les tests n'ont pas besoin d'Internet.
 
 ---
 
